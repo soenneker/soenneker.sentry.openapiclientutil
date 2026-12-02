@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Sentry.HttpClients" Version="11.0.184" />
+        <PackageReference Include="Soenneker.Sentry.HttpClients" Version="11.0.185" />
         <PackageReference Include="Soenneker.Sentry.OpenApiClient" Version="11.0.157" />
     </ItemGroup>
 </Project>
