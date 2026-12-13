@@ -19,9 +19,10 @@ public sealed class SentryOpenApiClientUtil : ISentryOpenApiClientUtil
 
     public SentryOpenApiClientUtil(ISentryOpenApiHttpClient httpClientUtil, IConfiguration _)
     {
-        _client = new AsyncSingleton<SentryOpenApiClient>(async token =>
+        _client = new AsyncSingleton<SentryOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (ISentryOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
             {
