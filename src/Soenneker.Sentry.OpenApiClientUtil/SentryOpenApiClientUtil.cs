@@ -15,6 +15,7 @@ namespace Soenneker.Sentry.OpenApiClientUtil;
 /// <inheritdoc cref="ISentryOpenApiClientUtil" />
 public sealed class SentryOpenApiClientUtil : ISentryOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<SentryOpenApiClient> _client;
 
     public SentryOpenApiClientUtil(ISentryOpenApiHttpClient httpClientUtil, IConfiguration _)
@@ -24,7 +25,7 @@ public sealed class SentryOpenApiClientUtil : ISentryOpenApiClientUtil
             var clientProvider = (ISentryOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = httpClient.BaseAddress!.ToString().TrimEnd('/')
             };
